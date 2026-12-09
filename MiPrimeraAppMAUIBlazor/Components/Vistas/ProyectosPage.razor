@@ -1,0 +1,44 @@
+@page "/"
+@using AppCore
+@using AppCore.Services
+@inject NavigationManager Nav
+@inject ProyectosService Servicio
+
+<h1>Gestor de Proyectos MAUI Blazor</h1>
+
+<div class="mb-3">
+    <button class="btn btn-primary" @onclick="Crear">Crear Nuevo Proyecto</button>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in proyectos)
+        {
+            <tr>
+                <td>@p.IdProyecto</td>
+                <td>📋 @p.Nombre</td>
+                <td>
+                    <button class="btn btn-info btn-sm" @onclick="() => VerDetalle(p.IdProyecto)">Ver detalle</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<ProyectoListCLS> proyectos = new();
+
+    protected override void OnInitialized()
+        => proyectos = Servicio.ObtenerTodos();
+
+    private void Crear() => Nav.NavigateTo("/crear-proyecto");
+
+    private void VerDetalle(int id) => Nav.NavigateTo($"/detalle-proyecto/{id}");
+}

@@ -1,0 +1,27 @@
+@page "/crear-proyecto"
+@inject NavigationManager Nav
+
+<h3>Crear Nuevo Proyecto</h3>
+
+<div class="mb-3">
+    <label for="nombre" class="form-label">Nombre del Proyecto</label>
+    <input type="text" class="form-control" id="nombre" @bind="nombreProyecto" />
+</div>
+
+<div class="mb-3">
+    <button class="btn btn-success" @onclick="Guardar">Guardar</button>
+    <button class="btn btn-secondary" @onclick="Cancelar">Cancelar</button>
+</div>
+
+@code {
+    private string nombreProyecto = "";
+
+    private async Task Guardar()
+    {
+        await App.Current!.MainPage!.DisplayAlert("Aviso", "Proyecto creado con éxito (simulado)", "OK");
+        nombreProyecto = "";
+        Nav.NavigateTo("/");
+    }
+
+    private void Cancelar() => Nav.NavigateTo("/");
+}

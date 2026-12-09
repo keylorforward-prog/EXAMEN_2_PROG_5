@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AppCore/AppCore.csproj" />
+  <Project Path="MiPrimeraAppMAUIBlazor/MiPrimeraAppMAUIBlazor.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

@@ -1,0 +1,30 @@
+# Build results
+bin/
+obj/
+.vs/
+*.dll
+*.exe
+*.pdb
+
+# IDE
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+
+# NuGet
+*.nupkg
+*.nuget.props
+*.nuget.targets
+
+# MAUI
+.maui/
+*.apk
+*.aab
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

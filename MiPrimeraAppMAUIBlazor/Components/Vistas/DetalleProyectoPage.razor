@@ -1,0 +1,15 @@
+@page "/detalle-proyecto/{Id:int}"
+@inject NavigationManager Nav
+
+<h3>Viendo detalles del Proyecto con Id: @Id</h3>
+
+<div class="mb-3">
+    <button class="btn btn-secondary" @onclick="Volver">Volver</button>
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private void Volver() => Nav.NavigateTo("/");
+}
